@@ -1,13 +1,13 @@
 # TASKS — LiveDocs + S3 Evidence Archive (deadline Oct 27, 1:30 AM IST)
 
-## Slice 0 — AWS setup (Pintu, ~10 min, blocks live verification only)
-- [x] Create S3 bucket `livedocs-evidence-vault` in ap-south-1, "Block all public access" ON (default). — DONE 2026-10-23 (console, root session; Pintu completed MFA in person)
+## Slice 0 — AWS setup (the maintainer, ~10 min, blocks live verification only)
+- [x] Create S3 bucket `livedocs-evidence-vault` in ap-south-1, "Block all public access" ON (default). — DONE 2026-10-23 (console, root session; the maintainer completed MFA in person)
 - [x] Create IAM user `livedocs-archiver` with a customer-managed policy allowing only `s3:PutObject` and `s3:GetObject` on `arn:aws:s3:::livedocs-evidence-vault/evidence/*`; create access key. — DONE 2026-10-23 (policy `livedocs-archiver-policy`, programmatic access only)
 - [x] Store the keys securely — DONE 2026-10-23: `hidden_files/aws-s3-credentials.json` (600) in the goal workspace is the operative vault copy (Doppler connector is read-only); runtime copy lives in the Azure app settings. Never in chat or git.
 - Done means: keys stored and a test `PutObject` succeeds. — VERIFIED 2026-10-23: PutObject + GetObject + Node-SDK presigned GET all 200 against the real bucket.
 
 ## Slice 1 — The tool (backend, end-to-end with mocked S3)
-- [x] Scaffold personal repo `pintu544/livedocs-evidence-vault` from Pintu's LiveDocs code; confirm the unmodified app runs locally (health + one research run). — DONE 2026-10-23 (pushed @ acdc039)
+- [x] Scaffold personal repo `pintu544/livedocs-evidence-vault` from the maintainer's LiveDocs code; confirm the unmodified app runs locally (health + one research run). — DONE 2026-10-23 (pushed @ acdc039)
 - [x] Implement `archiveEvidence` module: bundle builder, S3 PutObject ×2, presigned URL generation, typed failure result; wire into `POST /api/research` as best-effort; add `s3ArchiveConfigured` to `/api/health`. — DONE 2026-10-23
 - [x] Tests (Vitest): bundle shape; key layout; success returns both URLs; S3 failure → report still returned with `archive: null` + `archiveError` set; archiving disabled when unconfigured. All green locally. — DONE 2026-10-23 (14/14; S3-failure path also verified live over SSE with fake credentials)
 - [x] Adversarial QA pass on the slice (fresh eyes): presigned-URL expiry, oversized reports, source entries with missing fields, credential leakage in logs/errors. — DONE 2026-10-23: 1 critical (unbounded archive await) + 5 warnings all fixed with regression tests; live re-verified.
@@ -21,6 +21,6 @@
 
 ## Slice 3 — Submission pack
 - [ ] Builder Center article (human tone): (a) starting agent, (b) the S3 evidence tool + why, (c) new behavior unlocked; before/after screenshots; repo + live links.
-- [ ] Video shot script (≤ 3 min): before (refresh → report gone) → run with archive → open S3 links → close. Pintu records.
+- [ ] Video shot script (≤ 3 min): before (refresh → report gone) → run with archive → open S3 links → close. the maintainer records.
 - [ ] Pre-submission review: projected score vs the top-50 bar + materials clarity check, then submit on Builder Center before Oct 27, 1:30 AM IST.
 - Done means: submission visible on the challenge page with article + video link, confirmed in a rendered page check.

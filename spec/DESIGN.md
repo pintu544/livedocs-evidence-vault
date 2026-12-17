@@ -25,6 +25,6 @@ No database. S3 objects only:
 - **Best-effort archiving** — research is the product; archiving is an enhancement and must never fail a run.
 
 ## Risks
-1. **Pintu's AWS console step (bucket + IAM user) is on the critical path** — de-risked: exact click-path prepared in TASKS Slice 0; everything else (code, tests with mocked S3) proceeds without it; live verification happens the moment keys land.
+1. **the maintainer's AWS console step (bucket + IAM user) is on the critical path** — de-risked: exact click-path prepared in TASKS Slice 0; everything else (code, tests with mocked S3) proceeds without it; live verification happens the moment keys land.
 2. **SerpApi/LLM credit burn during demo rehearsals** — each LiveDocs run costs 5 SerpApi credits; cap rehearsal runs, reuse one good recorded run for the article screenshots.
 3. **Azure zip-deploy slowness (seen on LiveDocs)** — deploy early in Slice 2, not on deadline day; health-check the new app before recording the video.

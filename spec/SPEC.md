@@ -6,7 +6,7 @@
 LiveDocs produces fully cited research reports, but a report exists only in the HTTP response — refresh the page and the evidence trail is gone. Research you can't re-open, share, or audit isn't trustworthy. The agent needs a tool that gives every run a permanent, shareable evidence archive.
 
 ## Users
-- Pintu (entrant) — demos the before/after for the challenge.
+- The maintainer (entrant) — demos the before/after for the challenge.
 - Any reader of a LiveDocs report — opens the S3 archive link to verify citations after the session ends.
 
 ## Functional requirements

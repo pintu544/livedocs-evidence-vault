@@ -1,6 +1,6 @@
 # LiveDocs Research Agent
 
-**All Day AI Hackathon 2026 · BUILD track · Entry by Pintu Kumar**
+**All Day AI Hackathon 2026 · BUILD track · Entry by the maintainer**
 
 An AI research assistant that compares libraries and tools using **live** documentation,
 release announcements, and community signals — every claim backed by a sourced link.

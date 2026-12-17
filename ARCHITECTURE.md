@@ -1,6 +1,6 @@
 # LiveDocs Research Agent — Architecture
 
-All Day AI Hackathon 2026 · Track: BUILD · Entry by Pintu Kumar
+All Day AI Hackathon 2026 · Track: BUILD · Entry by the maintainer
 Build window: October 22, 2026, 5:30 PM IST → October 23, 2026, 5:30 AM IST (submission hard stop 3:30 AM IST)
 
 ## What it is
